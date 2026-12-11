@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-element group has a valid carrier, group structure and finiteness proof. The same domain also includes every nontrivial finite group.",
+      "clause": "finite-group-domain",
+      "conclusion": "A group isomorphism intertwines every integer power map. Inclusion of the finer endpoint and equivalence of the middle relation then give independence from either representative.",
+      "definitions": "The bundle stores a carrier, its group structure, and a proof of finiteness. A relation containing group isomorphism represents a relation on isomorphism classes.",
+      "dependencies": "Mathlib provides the group and finiteness notions. The representative argument uses preservation of integer powers by group isomorphisms, together with equivalence of the relation.",
+      "hypotheses": "Finiteness and the group laws are built into the domain. There is no condition on group order, exponent, commutativity, or nilpotence.",
+      "nonvacuity": "Every finite group is represented up to isomorphism. Two copies of the same isomorphism class cannot serve as a separating pair because all three relations contain group isomorphism.",
+      "quantifiers": "The universal comparisons and separating pairs range over bundled finite groups. Every finite group has a representative on a finite type in the chosen universe.",
+      "scope_and_credit": "Page four of the preprint defines the partitions on finite-group isomorphism classes. The original construction question uses this domain on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative exponents use inverse powers, exponent zero gives the constant map to the identity, and exponent one gives the identity map.",
+      "clause": "separate-power-equivalence",
+      "conclusion": "The bijection can depend on the exponent. This gives the finer endpoint required by the third alternative of the source question.",
+      "definitions": "The functional digraph has one successor at each vertex, given by the chosen integer power. A carrier bijection commuting with the successor maps is exactly a digraph isomorphism.",
+      "dependencies": "The Lean equivalence type gives a bijection on the underlying carriers. Each integer power uses the group structure installed for its carrier.",
+      "hypotheses": "The two carriers are finite groups. The local group instances interpret the powers on their respective sides of the commuting equation.",
+      "nonvacuity": "Identity bijections, inverses, and compositions establish equivalence for each exponent. Any related pair has equally large carriers because it has a carrier bijection.",
+      "quantifiers": "For every integer exponent, there exists a carrier bijection for that exponent which intertwines the two power maps at every element of the source group.",
+      "scope_and_credit": "Item five of Definition One dot Five and Remark One dot Six state these quantifiers. Item two defines the simultaneous relation used in other intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index gives empty fibers in finite groups. Every group has one element of order one. Each absent order has multiplicity zero.",
+      "clause": "order-multiset-equivalence",
+      "conclusion": "Equality of all order multiplicities is equality of the full multisets of element orders. It gives the coarser endpoint of the requested interval.",
+      "definitions": "The fiber subtype consists of elements whose exact group-theoretic order equals the index. Counting it recovers the multiplicity of that order.",
+      "dependencies": "Mathlib orderOf supplies the exact order and Nat.card counts each finite fiber. No chosen enumeration of the carrier is required.",
+      "hypotheses": "Both carriers are finite groups. Their local group structures supply the order operation, and their finiteness ensures finiteness of each order fiber.",
+      "nonvacuity": "The target counts every carrier element of a given order, retaining more information than the set of orders that occur.",
+      "quantifiers": "For every natural-number order index the two fibers have equal cardinalities. Each fiber ranges over all the elements of its finite group.",
+      "scope_and_credit": "Definition One dot One and item six of Definition One dot Five supply the multiset and the corresponding equivalence relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal partitions fail the existential condition. Isomorphic groups are related by all three relations and cannot serve as strictness witnesses.",
+      "clause": "strict-refinement",
+      "conclusion": "Finer relatedness implies coarser relatedness. The separating pair is related by the coarser relation and fails the finer relation.",
+      "definitions": "Each finer block lies in a coarser block. Strictness means that two distinct finer blocks lie inside the same coarser block.",
+      "dependencies": "The Lean definition uses implication, conjunction and existence. The paper specifies the same finer-to-coarser direction on page four.",
+      "hypotheses": "All applications compare equivalence relations on the same domain. The endpoint relations are equivalences by their bijection and multiplicity definitions.",
+      "nonvacuity": "The two separating pairs rule out either endpoint as the intermediate invariant. The paper establishes one strict comparison directly between the endpoints.",
+      "quantifiers": "Containment quantifies over every pair of groups. Strictness requires an existential pair for each comparison. The two comparisons can have different witness pairs.",
+      "scope_and_credit": "The preprint supplies the order convention. Lemma Three dot One and Remark Three dot Two give background examples for the endpoint comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group remains in the domain. The strictness witnesses for the two sides may occur at different group orders.",
+      "clause": "intermediate-invariant",
+      "conclusion": "The relation must be strictly coarser than separate power-map equivalence and strictly finer than order multiset equivalence.",
+      "definitions": "An equivalence relation determines an invariant by assigning each group its equivalence class. Including group isomorphism makes that assignment isomorphism invariant.",
+      "dependencies": "The assertion uses the two endpoint definitions and the strict-refinement definition in Target. The fixed team declaration proves the first interval.",
+      "hypotheses": "The endpoints and the domain of all finite groups are fixed. The choice of the intermediate invariant is left to the solver.",
+      "nonvacuity": "The global relation must work for all pairs of finite groups, and each strict comparison excludes equality with its endpoint.",
+      "quantifiers": "One equivalence relation is chosen over all finite groups. Both universally quantified comparisons and both existential separations apply to that same relation.",
+      "scope_and_credit": "The four paper authors explicitly pose this third interval in Problem Six dot Two on page twenty-three. They establish its strict endpoint comparison earlier in the paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6994aa0bbbd2e46ee8e2dcf562a19a11584bd88e3ded201793ca0bf2ba81db57",
+  "repository": "lean4human/L4H-20261211-133042-F6F0-InvariantBetweenPowerMapsAndElementOrders",
+  "reviewer_operation": "site-review-jCUA4juTSZyjoYCMhc1ud3N9IBhBHBfnve7D4vwtf_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint specifies the domain and the direction of refinement on page four, expands separate power-map equivalence on page three, and defines the order multiset on page two. The five anchored clauses preserve these definitions and both strict comparisons requested in the third alternative on page twenty-three. Equivalence and inclusion of the finer endpoint ensure that the middle relation descends to finite-group isomorphism classes.",
+  "source_digest": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b",
+  "target_id": "proposition"
+}
