@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-133042-F6F0-InvariantBetweenPowerMapsAndElementOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For finite groups $G$ and $H$, let $G\\sim_5 H$ mean that for every $t\\in\\mathbb{Z}$ there exists a bijection $f_t:G\\to H$ such that $f_t(g^t)=f_t(g)^t$ for every $g\\in G$. The bijection may depend on $t$.\n\nLet $G\\sim_6 H$ mean that $G$ and $H$ have the same multiset of element orders, counted with multiplicity. Explicitly, for every $n\\in\\mathbb{N}$ the condition is\n$$\n\\#\\{g\\in G:\\operatorname{ord}(g)=n\\}=\\#\\{h\\in H:\\operatorname{ord}(h)=n\\}.\n$$\n\nWrite $P_5$ and $P_6$ for the partitions of finite-group isomorphism classes induced by these two relations. Construct a group invariant whose equality relation induces a partition $P$ such that\n$$\nP_5<P<P_6.\n$$",
+          "title": "An invariant between power-map digraphs and element-order multisets",
+          "value": "The construction isolates an intermediate amount of information between the functional digraphs of all power maps and the multiplicities of element orders."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 为有限群。若对每个 $t\\in\\mathbb{Z}$ 都存在双射 $f_t:G\\to H$，使得对每个 $g\\in G$ 都有 $f_t(g^t)=f_t(g)^t$，则记作 $G\\sim_5 H$。双射可以随指数 $t$ 变化。\n\n若 $G$ 与 $H$ 的元素阶多重集相同，则记作 $G\\sim_6 H$，其中每个元素的阶按其出现次数计入。具体而言，对每个 $n\\in\\mathbb{N}$ 都要求\n$$\n\\#\\{g\\in G:\\operatorname{ord}(g)=n\\}=\\#\\{h\\in H:\\operatorname{ord}(h)=n\\}.\n$$\n\n设 $P_5$ 和 $P_6$ 分别为这两个关系在有限群同构类集合上诱导的划分。构造一个群不变量，使其取值相等的关系诱导的划分 $P$ 满足\n$$\nP_5<P<P_6.\n$$",
+          "title": "介于幂映射有向图与元素阶多重集之间的有限群不变量",
+          "value": "这一构造在所有幂映射的函数有向图所记录的信息与元素阶的重数所记录的信息之间，确定一种严格居中的有限群不变量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arthur Fernandes",
+          "Claudio Qureshi",
+          "Lucas Reis",
+          "Sávio Ribas"
+        ],
+        "locator": "Section Six, third alternative of Problem Six dot Two, page twenty-three",
+        "path": "README.md",
+        "prior_credit": "The four authors pose the construction as the third alternative of their problem. They prove the strict comparison of its two endpoints and give separating examples in the lemma and remark cited in the references.",
+        "revision": "29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
+        "sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b"
+      },
+      "state": "preparing",
+      "target_digest": "84a04fa1e955be2a53916100f0324d29bb80d182ffc4aef11f772627652bea83"
+    }
+  }
 }
