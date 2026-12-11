@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The domain is all finite groups, including the trivial group, taken up to isomorphism. For partitions $A$ and $B$, write $A<B$ if every block of $A$ is contained in a block of $B$ and some block of $B$ contains at least two blocks of $A$. Thus each strict refinement requires a pair of classes in the same coarser block but in different finer blocks.",
+      "id": "finite-group-domain",
+      "lean_fragment": "structure PowerMapFiniteGroup where\n  carrier : Type\n  group : Group carrier\n  finite : Finite carrier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite groups $G$ and $H$, let $G\\sim_5 H$ mean that for every $t\\in\\mathbb{Z}$ there exists a bijection $f_t:G\\to H$ such that $f_t(g^t)=f_t(g)^t$ for every $g\\in G$. The bijection may depend on $t$.",
+      "id": "separate-power-equivalence",
+      "lean_fragment": "  let powerMapEquiv : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop :=\n    fun G H =>\n      letI : Group G.carrier := G.group\n      letI : Group H.carrier := H.group\n      ∀ t : ℤ, ∃ f : G.carrier ≃ H.carrier,\n        ∀ g : G.carrier, f (g ^ t) = (f g) ^ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G\\sim_6 H$ mean that $G$ and $H$ have the same multiset of element orders, counted with multiplicity. Explicitly, for every $n\\in\\mathbb{N}$ the condition is\n$$\n\\#\\{g\\in G:\\operatorname{ord}(g)=n\\}=\\#\\{h\\in H:\\operatorname{ord}(h)=n\\}.\n$$",
+      "id": "order-multiset-equivalence",
+      "lean_fragment": "  let orderMultisetEquiv : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop :=\n    fun G H =>\n      letI : Group G.carrier := G.group\n      letI : Group H.carrier := H.group\n      ∀ n : ℕ,\n        Nat.card {g : G.carrier // orderOf g = n} =\n          Nat.card {h : H.carrier // orderOf h = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domain is all finite groups, including the trivial group, taken up to isomorphism. For partitions $A$ and $B$, write $A<B$ if every block of $A$ is contained in a block of $B$ and some block of $B$ contains at least two blocks of $A$. Thus each strict refinement requires a pair of classes in the same coarser block but in different finer blocks.",
+      "id": "strict-refinement",
+      "lean_fragment": "  let strictRefines :\n      (PowerMapFiniteGroup → PowerMapFiniteGroup → Prop) →\n      (PowerMapFiniteGroup → PowerMapFiniteGroup → Prop) → Prop :=\n    fun r s =>\n      (∀ G H, r G H → s G H) ∧ ∃ G H, s G H ∧ ¬ r G H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_5$ and $P_6$ for the partitions of finite-group isomorphism classes induced by these two relations. Construct a group invariant whose equality relation induces a partition $P$ such that\n$$\nP_5<P<P_6.\n$$",
+      "id": "intermediate-invariant",
+      "lean_fragment": "  ∃ R : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop,\n    Equivalence R ∧ strictRefines powerMapEquiv R ∧ strictRefines R orderMultisetEquiv",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
+  "reading": {
+    "en": {
+      "contribution": "The statement formalizes the full domain of finite groups and expresses the two strict comparisons through universal implications and two independently quantified separating pairs.",
+      "credit": "Arthur Fernandes, Claudio Qureshi, Lucas Reis and Sávio Ribas pose the third alternative of Problem Six dot Two and establish the strict comparison of its two endpoints.",
+      "motivation": "Functional digraphs of individual integer power maps retain information that the multiset of element orders may lose. The question asks for an invariant retaining strictly intermediate information.",
+      "statement": "For finite groups $G$ and $H$, let $G\\sim_5 H$ mean that for every $t\\in\\mathbb{Z}$ there exists a bijection $f_t:G\\to H$ such that $f_t(g^t)=f_t(g)^t$ for every $g\\in G$. The bijection may depend on $t$.\n\nLet $G\\sim_6 H$ mean that $G$ and $H$ have the same multiset of element orders, counted with multiplicity. Explicitly, for every $n\\in\\mathbb{N}$ the condition is\n$$\n\\#\\{g\\in G:\\operatorname{ord}(g)=n\\}=\\#\\{h\\in H:\\operatorname{ord}(h)=n\\}.\n$$\n\nWrite $P_5$ and $P_6$ for the partitions of finite-group isomorphism classes induced by these two relations. Construct a group invariant whose equality relation induces a partition $P$ such that\n$$\nP_5<P<P_6.\n$$",
+      "title": "An invariant between power-map digraphs and element-order multisets"
+    },
+    "zh": {
+      "contribution": "形式化覆盖所有有限群的同构类，用全称蕴含和各自的区分见证表达两侧的严格细化，并明确幂映射的双射可随指数变化。",
+      "credit": "Arthur Fernandes、Claudio Qureshi、Lucas Reis 与 Sávio Ribas 提出了问题六点二的第三个可选区间，并证明了两端划分之间的严格细化关系。",
+      "motivation": "各个整数幂映射的函数有向图可以保留元素阶多重集丢失的信息。原题询问能否构造一个不变量，使它保留的信息严格介于两者之间。",
+      "statement": "设 $G$ 和 $H$ 为有限群。若对每个 $t\\in\\mathbb{Z}$ 都存在双射 $f_t:G\\to H$，使得对每个 $g\\in G$ 都有 $f_t(g^t)=f_t(g)^t$，则记作 $G\\sim_5 H$。双射可以随指数 $t$ 变化。\n\n若 $G$ 与 $H$ 的元素阶多重集相同，则记作 $G\\sim_6 H$，其中每个元素的阶按其出现次数计入。具体而言，对每个 $n\\in\\mathbb{N}$ 都要求\n$$\n\\#\\{g\\in G:\\operatorname{ord}(g)=n\\}=\\#\\{h\\in H:\\operatorname{ord}(h)=n\\}.\n$$\n\n设 $P_5$ 和 $P_6$ 分别为这两个关系在有限群同构类集合上诱导的划分。构造一个群不变量，使其取值相等的关系诱导的划分 $P$ 满足\n$$\nP_5<P<P_6.\n$$",
+      "title": "介于幂映射有向图与元素阶多重集之间的有限群不变量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-133042-F6F0-InvariantBetweenPowerMapsAndElementOrders",
+  "review_scope": {
+    "boundary_cases": "The trivial group is included. Integer exponents include zero and negative values. The natural-number order index zero gives empty fibers.",
+    "correspondence": {
+      "conclusion": "One group invariant induces a partition strictly coarser than separate power-map equivalence and strictly finer than order multiset equivalence.",
+      "correspondence": "Every group isomorphism witnesses the power condition for each exponent. Equivalence and inclusion of the finer endpoint make the middle relation invariant under replacing either group by an isomorphic representative. A partition on isomorphism classes conversely pulls back to a relation of this kind.",
+      "definitions": "The finer endpoint allows a carrier bijection for each integer exponent. The coarser endpoint compares exact element-order multiplicities. Strict refinement requires containment and a separating pair.",
+      "hypotheses": "The groups are finite and considered up to isomorphism. The problem imposes no additional hypothesis on their orders or structures.",
+      "reviewer": "site-review-jCUA4juTSZyjoYCMhc1ud3N9IBhBHBfnve7D4vwtf_Q",
+      "scope": "This proposition covers the third alternative in Problem Six dot Two. The first and second alternatives and the adjacent numbered questions have separate scopes.",
+      "source_statement": "Page twenty-three of the preprint explicitly asks for an invariant whose partition lies strictly between the partitions from individual power-map digraphs and element-order multisets."
+    },
+    "dependencies": "The frozen target imports Mathlib for group structure, finiteness, carrier equivalences, and cardinality. The preprint specifies the definitions and the direction of refinement.",
+    "domains": "The bundle represents every finite group up to isomorphism on a small carrier without requiring a chosen enumeration of that carrier.",
+    "nonvacuity": "Each strict refinement has its own separating-pair requirement in addition to universal containment. Either endpoint fails that requirement if chosen as the middle relation.",
+    "preparer": "site-publication-29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
+    "reviewer": "site-review-jCUA4juTSZyjoYCMhc1ud3N9IBhBHBfnve7D4vwtf_Q",
+    "source_sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b",
+    "target_digest": "84a04fa1e955be2a53916100f0324d29bb80d182ffc4aef11f772627652bea83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Fernandes",
+      "Claudio Qureshi",
+      "Lucas Reis",
+      "Sávio Ribas"
+    ],
+    "locator": "Section Six, third alternative of Problem Six dot Two, page twenty-three",
+    "path": "README.md",
+    "prior_credit": "The four authors pose the construction as the third alternative of their problem. They prove the strict comparison of its two endpoints and give separating examples in the lemma and remark cited in the references.",
+    "revision": "29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
+    "sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b"
+  },
+  "source_digest": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b",
+  "sources": {
+    "README.md": {
+      "sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure PowerMapFiniteGroup where\n  carrier : Type\n  group : Group carrier\n  finite : Finite carrier\n\ndef wishpool_target_prop : Prop :=\n  let powerMapEquiv : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop :=\n    fun G H =>\n      letI : Group G.carrier := G.group\n      letI : Group H.carrier := H.group\n      ∀ t : ℤ, ∃ f : G.carrier ≃ H.carrier,\n        ∀ g : G.carrier, f (g ^ t) = (f g) ^ t\n  let orderMultisetEquiv : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop :=\n    fun G H =>\n      letI : Group G.carrier := G.group\n      letI : Group H.carrier := H.group\n      ∀ n : ℕ,\n        Nat.card {g : G.carrier // orderOf g = n} =\n          Nat.card {h : H.carrier // orderOf h = n}\n  let strictRefines :\n      (PowerMapFiniteGroup → PowerMapFiniteGroup → Prop) →\n      (PowerMapFiniteGroup → PowerMapFiniteGroup → Prop) → Prop :=\n    fun r s =>\n      (∀ G H, r G H → s G H) ∧ ∃ G H, s G H ∧ ¬ r G H\n  ∃ R : PowerMapFiniteGroup → PowerMapFiniteGroup → Prop,\n    Equivalence R ∧ strictRefines powerMapEquiv R ∧ strictRefines R orderMultisetEquiv\n",
+    "state": "preparing",
+    "target_digest": "84a04fa1e955be2a53916100f0324d29bb80d182ffc4aef11f772627652bea83"
+  },
+  "target_id": "proposition"
+}

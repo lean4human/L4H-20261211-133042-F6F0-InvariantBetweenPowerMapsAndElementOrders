@@ -24,6 +24,30 @@
           "value": "这一构造在所有幂映射的函数有向图所记录的信息与元素阶的重数所记录的信息之间，确定一种严格居中的有限群不变量。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group is included. Integer exponents include zero and negative values. The natural-number order index zero gives empty fibers.",
+        "correspondence": {
+          "conclusion": "One group invariant induces a partition strictly coarser than separate power-map equivalence and strictly finer than order multiset equivalence.",
+          "correspondence": "Every group isomorphism witnesses the power condition for each exponent. Equivalence and inclusion of the finer endpoint make the middle relation invariant under replacing either group by an isomorphic representative. A partition on isomorphism classes conversely pulls back to a relation of this kind.",
+          "definitions": "The finer endpoint allows a carrier bijection for each integer exponent. The coarser endpoint compares exact element-order multiplicities. Strict refinement requires containment and a separating pair.",
+          "hypotheses": "The groups are finite and considered up to isomorphism. The problem imposes no additional hypothesis on their orders or structures.",
+          "reviewer": "site-review-jCUA4juTSZyjoYCMhc1ud3N9IBhBHBfnve7D4vwtf_Q",
+          "scope": "This proposition covers the third alternative in Problem Six dot Two. The first and second alternatives and the adjacent numbered questions have separate scopes.",
+          "source_statement": "Page twenty-three of the preprint explicitly asks for an invariant whose partition lies strictly between the partitions from individual power-map digraphs and element-order multisets."
+        },
+        "dependencies": "The frozen target imports Mathlib for group structure, finiteness, carrier equivalences, and cardinality. The preprint specifies the definitions and the direction of refinement.",
+        "domains": "The bundle represents every finite group up to isomorphism on a small carrier without requiring a chosen enumeration of that carrier.",
+        "evidence": {
+          "audit_sha256": "3be8d8340680673e15f57a5dc4bd0465346d8561a54b433a5e0b1e4d2e7e86f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6994aa0bbbd2e46ee8e2dcf562a19a11584bd88e3ded201793ca0bf2ba81db57"
+        },
+        "nonvacuity": "Each strict refinement has its own separating-pair requirement in addition to universal containment. Either endpoint fails that requirement if chosen as the middle relation.",
+        "preparer": "site-publication-29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
+        "reviewer": "site-review-jCUA4juTSZyjoYCMhc1ud3N9IBhBHBfnve7D4vwtf_Q",
+        "source_sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b",
+        "target_digest": "84a04fa1e955be2a53916100f0324d29bb80d182ffc4aef11f772627652bea83"
+      },
       "source": {
         "authors": [
           "Arthur Fernandes",
@@ -37,7 +61,7 @@
         "revision": "29cb6bc03d08c29e301737fbdeff225ead7e5e8a",
         "sha256": "25891fd949f3cceda5ad55b1e852d475a0a9225b22cc7d3913b09da58265888b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84a04fa1e955be2a53916100f0324d29bb80d182ffc4aef11f772627652bea83"
     }
   }
